@@ -2,7 +2,7 @@ from telegram import Update, ReplyKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 import requests
 
-TOKEN = "8911546527:AAG69CACcALAIS1O6XosOsELIuMGMI4_zTg"
+TOKEN = "token"
 
 API = "http://127.0.0.1:8000/api/"
 
