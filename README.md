@@ -1,161 +1,196 @@
-HabitChatBot
+# 🤖 HabitChatBot
 
-1. Project Name
-   HabitChatBot — Telegram chatbot for tracking daily habits and personal progress.
+### Telegram chatbot for habit tracking and daily productivity
 
-2. Project Description
+HabitChatBot is a Telegram bot created using Python, Django, and SQLite database.
 
-HabitChatBot is a Telegram bot developed using Python, Django, and SQLite database.
+The project allows users to manage daily habits, track personal progress, complete goals, and monitor activity directly inside Telegram.
 
-The main goal of the project is to help users manage useful habits, monitor daily activity, and improve self-discipline.
+The chatbot communicates with Django backend API and stores all user data in SQLite database.
 
-The chatbot works directly inside Telegram and allows users to interact with the system through buttons and commands.
+---
 
-The project includes:
+# 📌 Project Description
 
-Telegram user interface
-Django backend API
-SQLite database
-Habit tracking system
-Statistics system
-Goal progress tracking
-User profile system
+The main purpose of the project is to help users improve self-discipline and build useful habits.
 
-The chatbot processes user requests, stores data in database, and responds to different commands.
+The bot supports:
 
-3. Technologies Used
-   Python
-   Django
-   Telegram Bot API
-   SQLite3
-   Requests
-   JSON
+- adding habits;
+- deleting habits;
+- completing habits;
+- displaying habit lists;
+- viewing statistics;
+- goal tracking;
+- profile information;
+- help menu.
 
-4. Installation Guide
-   Install required libraries:
+The project was developed as a habit management system with Telegram interface and Django backend.
 
+---
+
+# 🛠 Technologies Used
+
+- Python
+- Django
+- Telegram Bot API
+- SQLite3
+- Requests
+- JSON
+
+---
+
+# ⚙️ Installation Guide
+
+Install all required libraries:
+
+```bash
 pip install django python-telegram-bot requests
+```
 
-5. Launch Instructions
+---
 
-Start Django backend:
+# ▶️ Launch Instructions
+
+### Start Django backend
+
+```bash
 cd backend
 python manage.py runserver
+```
 
-Start Telegram bot:
+### Start Telegram bot
+
+```bash
 python bot.py
+```
 
-6. Examples of Bot Usage
-   ➕ Add Habit
+---
 
-Button:
+# 💬 Examples of Bot Usage
+
+## ➕ Add Habit
+
+User presses button:
+
+```text
 ➕ Добавить
+```
 
-Function:
+Bot asks user to enter habit name and saves it into database.
 
-adds a new habit to database.
+---
 
-Example:
-Drink Water
+## ✅ Complete Habit
 
-✅ Complete Habit
+User presses button:
 
-Button:
+```text
 ✅ Выполнено
+```
 
-Function:
+Bot displays habit list and marks selected habit as completed.
 
-marks habit as completed;
-increases completion counter;
-prevents multiple completions in one day.
-❌ Delete Habit
+The system prevents multiple completions during one day.
 
-Button:
+---
+
+## ❌ Delete Habit
+
+User presses button:
+
+```text
 ❌ Удалить
+```
 
-Function:
+Bot displays all habits and removes selected habit from database.
 
-removes selected habit from database.
-📋 Show Habits
+---
 
-Button:
+## 📋 Show Habits
+
+User presses button:
+
+```text
 📋 Показать
+```
 
-Function:
-
-displays all user habits;
-shows completion count for every habit.
+Bot displays all habits with completion statistics.
 
 Example:
 
-Drink Water — 5 days
-Workout — 3 days
+```text
+Workout — 5 days
+Reading — 3 days
+Drink Water — 7 days
+```
 
-📊 Statistics
+---
 
-Button:
-📊 Статистика
+## 📊 Statistics
 
-Function:
+Displays:
 
-displays total habits;
-displays total completed actions;
-shows best habit.
-👤 Profile
+- total habits;
+- completed habits;
+- best habit progress.
 
-Button:
-👤 Профиль
+---
 
-Function:
+## 👤 Profile
 
-displays user ID;
-shows total habits;
-shows total completed actions.
-🎯 Goal
+Displays:
 
-Button:
-🎯 Цель
+- user ID;
+- total habits;
+- user progress information.
 
-Function:
+---
 
-tracks progress toward user goal;
-displays completion percentage.
-ℹ️ Help
+## 🎯 Goal
 
-Button:
-ℹ️ Помощь
+Displays habit goal progress and completion percentage.
 
-Function:
-displays all available bot commands and features.
+---
 
-7. Screenshots
+## ℹ️ Help
 
-## Screenshots
+Displays all available commands and bot functions.
 
-### Main Menu
+---
+
+# 📸 Interface Screenshots
+
+## Main Menu
 
 ![Main Menu](screenshots/bot.png)
 
-### Add Habit
+## Adding Habit
 
 ![Add Habit](screenshots/add.png)
 
-### Delete Habit
+## Deleting Habit
 
 ![Delete Habit](screenshots/delete.png)
 
-### Goal Progress
+## Goal Progress
 
 ![Goal](screenshots/goal.png)
 
-### Profile
+## User Profile
 
 ![Profile](screenshots/profile.png)
 
-### Habit Selection
+## Habit Selection
 
 ![Selection](screenshots/select.png)
 
-### Statistics
+## Statistics
 
 ![Statistics](screenshots/stats.png)
+
+---
+
+# 👨‍💻 Author
+
+Askhat Zhanbolatuly
