@@ -1,44 +1,44 @@
-from django.shortcuts import render
-
 from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 from .models import Habit
 import json
+from datetime import date
 
-from django.http import HttpResponse
 
-def home(request):
-    html = """
-    <h1>Habit Chat-Bot</h1>
-    <p>Telegram бот для отслеживания привычек</p>
+def habits_list(request):
 
-    <h3>Функции:</h3>
-    <ul>
-        <li>Добавление привычек</li>
-        <li>Удаление привычек</li>
-        <li>Отметка выполнения</li>
-        <li>Просмотр списка привычек</li>
-    </ul>
-
-    <p>Python + Django + Telegram Bot API</p>
-    """
-
-    return HttpResponse(html)
-def get_habits(request):
     user_id = request.GET.get("user_id")
-    habits = Habit.objects.filter(user_id=user_id)
-    return JsonResponse(list(habits.values()), safe=False)
 
+    habits = Habit.objects.filter(user_id=user_id)
+
+    data = []
+
+    for h in habits:
+        data.append({
+            "name": h.name,
+            "count": h.count
+        })
+
+    return JsonResponse(data, safe=False)
+
+
+@csrf_exempt
 def add_habit(request):
+
     data = json.loads(request.body)
 
     Habit.objects.create(
         user_id=data["user_id"],
-        name=data["name"]
+        name=data["name"],
+        count=0
     )
 
-    return JsonResponse({"ok": True})
+    return JsonResponse({"status": "ok"})
 
+
+@csrf_exempt
 def done_habit(request):
+
     data = json.loads(request.body)
 
     habit = Habit.objects.get(
@@ -46,12 +46,26 @@ def done_habit(request):
         name=data["name"]
     )
 
-    habit.count += 1
-    habit.save()
+    today = date.today()
 
-    return JsonResponse({"ok": True})
+    if habit.last_done != today:
 
+        habit.count += 1
+        habit.last_done = today
+        habit.save()
+
+        return JsonResponse({
+            "status": "success"
+        })
+
+    return JsonResponse({
+        "status": "already_done"
+    })
+
+
+@csrf_exempt
 def delete_habit(request):
+
     data = json.loads(request.body)
 
     Habit.objects.filter(
@@ -59,4 +73,4 @@ def delete_habit(request):
         name=data["name"]
     ).delete()
 
-    return JsonResponse({"ok": True})
+    return JsonResponse({"status": "ok"})

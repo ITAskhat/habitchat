@@ -1,6 +1,9 @@
 from django.urls import path
-from .views import home
+from .views import *
 
 urlpatterns = [
-    path('', home),
+    path("", habits_list),
+    path("add/", add_habit),
+    path("done/", done_habit),
+    path("delete/", delete_habit),
 ]
